@@ -1,0 +1,28 @@
+<h1>Liste des patients --- welcome {%user class="is_authenticated"%} {{user.username}} /
+    <form method ="post" action="{% url 'logout' %}" >   {% csrf_token%} <button type="submit">Logout</button> </form>  <a>logout</a> { % endif %}</user></h1>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Nom d'utilisateur</th>
+            <th>Numéro d'identité</th>
+            <th>Téléphone</th>
+            <th>Date de naissance</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for p in liste %}
+        <tr>
+            <td>{{ p.username }}</td>
+            <td>{{ p.national_id }}</td>
+            <td>{{ p.phone }}</td>
+            <td>{{ p.birth_date }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">Liste vide</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
